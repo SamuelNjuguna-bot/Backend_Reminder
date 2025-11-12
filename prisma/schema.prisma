@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          Int    @id @default(autoincrement())
+  name        String
+  phonenumber Int
+
+  @@map("user")
+}
+
+model Sample {
+  id       Int    @id @default(autoincrement())
+  name     String
+  mtaa String
+
+  @@map("sample")
+}
